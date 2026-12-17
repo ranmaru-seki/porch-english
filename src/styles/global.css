@@ -97,10 +97,10 @@ em { font-style: normal; }
 @media (min-width: 768px) { .journey__text { white-space: normal; } }
 .hero__cta { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; }
 .badge-gold { background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 700; padding: 5px 14px; line-height: 1.5; }
-.hero__visual { position: absolute; right: max(0px, calc(50% - 720px)); bottom: 0; width: 700px; height: 100%; pointer-events: none; }
-.hero__photo { position: absolute; left: 70px; bottom: 0; width: 490px; height: auto; }
-.hero__name { position: absolute; right: 40px; bottom: 76px; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: right; }
-.stat { position: absolute; right: 27px; top: 70px; width: 224px; padding: 24px 20px 20px; background: #fff; color: var(--ink); border-radius: 12px; box-shadow: var(--shadow); text-align: center; pointer-events: auto; }
+.hero__visual { position: absolute; right: max(0px, calc(50% - 720px)); bottom: 0; width: 705px; height: 100%; pointer-events: none; }
+.hero__photo { position: absolute; left: 0; bottom: 0; width: 665px; height: auto; }
+.hero__name { position: absolute; right: 40px; bottom: 64px; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: right; }
+.stat { position: absolute; right: 48px; top: 164px; width: 224px; padding: 24px 20px 20px; background: #fff; color: var(--ink); border-radius: 12px; box-shadow: var(--shadow); text-align: center; pointer-events: auto; }
 .stat__head { display: flex; flex-direction: column; line-height: 1.5; }
 .stat__head span { font-size: 12px; font-weight: 700; color: var(--mute); }
 .stat__head strong { font-size: 16px; font-weight: 900; }
@@ -322,8 +322,10 @@ em { font-style: normal; }
   .gnav a { font-size: 13px; }
   .header__login { display: none; }
   .hero__inner { padding-inline: 48px; }
-  .hero__visual { width: 560px; }
-  .hero__photo { left: 40px; width: 400px; }
+  .hero__visual { width: 580px; }
+  .hero__photo { left: 0; width: 560px; }
+  .stat { right: 24px; top: 120px; }
+  .hero__name { bottom: 110px; }
 }
 @media (max-width: 1099px) {
   .gnav { display: none; }
