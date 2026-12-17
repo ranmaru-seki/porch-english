@@ -1,0 +1,25 @@
+---
+import { promises } from '../data/site';
+const leaf = `<path d="M18 42C8 36 4 24 8 6" stroke="currentColor" stroke-width="1.6" fill="none"/><g fill="currentColor"><ellipse cx="6" cy="12" rx="3" ry="6" transform="rotate(-20 6 12)"/><ellipse cx="5" cy="22" rx="3" ry="6" transform="rotate(-35 5 22)"/><ellipse cx="8" cy="31" rx="3" ry="6" transform="rotate(-50 8 31)"/><ellipse cx="13" cy="38" rx="3" ry="5" transform="rotate(-65 13 38)"/></g>`;
+---
+<section class="section promises" aria-labelledby="promises-title">
+  <div class="container">
+    <h2 id="promises-title" class="promises__title">もう一度はじめる方に約束する <em>3つのこと</em></h2>
+    <ul class="promises__list">
+      {promises.map((p) => (
+        <li class="promise">
+          <span class="promise__stars" aria-hidden="true">★★★★★</span>
+          <div class="promise__laurel">
+            <svg class="leaf" viewBox="0 0 22 44" aria-hidden="true" set:html={leaf} />
+            <div class="promise__body">
+              <p class="promise__text">「{p.text}」</p>
+              <p class="promise__name">{p.title}</p>
+            </div>
+            <svg class="leaf leaf--r" viewBox="0 0 22 44" aria-hidden="true" set:html={leaf} />
+          </div>
+          <span class="promise__tag">PORCHの約束</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

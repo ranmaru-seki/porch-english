@@ -1,0 +1,20 @@
+---
+import { teachers } from '../data/site';
+import Slider from './Slider.astro';
+---
+<section class="section teachers" id="teachers" aria-labelledby="teachers-title">
+  <div class="container">
+    <p class="eyebrow">PORCHの講師陣</p>
+    <h2 id="teachers-title" class="h2">英語で挫折した経験のある<br class="sp-only" />講師が、いちばん近くで<br class="sp-only" />支えます</h2>
+    <p class="teachers__intro">代表の早瀬は、学生時代に英語で一度挫折しました。好きな洋楽をきっかけに英語が好きになり、話せるようになった経験から、「好きになるのがいちばんの近道」と考えています。日本人講師とネイティブ講師、あわせて10名が、日本語での質問にも答えながら、あなたのペースで進めます。</p>
+    <Slider label="講師一覧" count={teachers.length} unit="名" class="slider--teachers">
+      {teachers.map((t) => (
+        <li class="teacher slider__item">
+          <img src={`/images/teacher-${t.img}.webp`} alt="" width="260" height="260" loading="lazy" decoding="async" />
+          <p class="teacher__name">{t.name}</p>
+          <p class="teacher__role">{t.role}</p>
+        </li>
+      ))}
+    </Slider>
+  </div>
+</section>

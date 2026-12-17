@@ -1,0 +1,33 @@
+---
+// 横スライド（スクロールスナップ＋前後ボタン＋ドット）
+import Icon from './Icon.astro';
+interface Props { label: string; count: number; unit: string; class?: string }
+const { label, count, unit, class: cls } = Astro.props;
+---
+<div class:list={['slider', cls]} data-slider>
+  <ul class="slider__track" aria-label={label} tabindex="0">
+    <slot />
+  </ul>
+  <div class="slider__ctrl">
+    <button class="slider__btn slider__btn--prev" type="button" aria-label="前へ" data-prev><Icon name="chevron-left" size={20} /></button>
+    <div class="slider__dots" aria-hidden="true">{Array.from({ length: count }).map((_, i) => <span class:list={['slider__dot', { 'is-active': i === 0 }]} />)}</div>
+    <button class="slider__btn slider__btn--next" type="button" aria-label="次へ" data-next><Icon name="chevron-right" size={20} /></button>
+    <span class="slider__hint">横にスワイプ（全{count}{unit}）</span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.slider__track')!;
+    const items = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('.slider__dot'));
+    const step = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth);
+    root.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    root.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      const i = Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
+      dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  });
+</script>

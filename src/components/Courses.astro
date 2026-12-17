@@ -1,0 +1,59 @@
+---
+import { courses } from '../data/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+<section class="section courses" id="courses" aria-labelledby="courses-title">
+  <div class="container">
+    <p class="eyebrow">PORCHのコース</p>
+    <h2 id="courses-title" class="h2"><span class="pc-only">はじめての方から仕事で使いたい方まで、目的に合わせて選べます</span><span class="sp-only">目的に合わせて選べる、<br />3つのコース</span></h2>
+    <div class="courses__wrap" data-tabs>
+      <div class="courses__nav" role="tablist" aria-label="コースを選ぶ">
+        {courses.map((c, i) => (
+          <button type="button" role="tab" id={`tab-${c.id}`} aria-controls={`course-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="courses__tab">
+            <span class="pc-only">{c.name}</span><span class="sp-only">{c.tab}</span>
+          </button>
+        ))}
+      </div>
+      <div class="courses__list">
+        {courses.map((c, i) => (
+          <article class:list={['course', { 'is-active': i === 0 }]} id={`course-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`}>
+            <img class="course__img" src={c.img} alt={c.alt} width="960" height="720" loading="lazy" decoding="async" />
+            <div class="course__body">
+              <p class="course__lead"><span>{c.lead}</span><span class="course__tag">{c.tag}</span></p>
+              <h3 class="course__name">{c.name}</h3>
+              <p class="course__text">{c.text}</p>
+              <p class="course__for">こんな方におすすめ</p>
+              <ul class="checks">{c.for.map((f) => <li><span class="checks__box"><Icon name="check" size={12} stroke={3} /></span>{f}</li>)}</ul>
+              <Button href={`#course-${c.id}`}>{c.name}について詳しく知る</Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tabs]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const sp = window.matchMedia('(max-width: 767px)');
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+      panels.forEach((p, n) => p.classList.toggle('is-active', n === i));
+      if (focus) tabs[i].focus();
+      // PCでは全コースを縦に並べているので、該当コースへスクロールする
+      if (!sp.matches) panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+  }
+</script>

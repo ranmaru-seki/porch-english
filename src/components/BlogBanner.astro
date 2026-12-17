@@ -1,0 +1,19 @@
+---
+import { blogPhotos } from '../data/site';
+import Button from './Button.astro';
+---
+<section class="blog-banner" aria-labelledby="blog-title">
+  <div class="marquee" aria-hidden="true">
+    <ul class="marquee__track">
+      {[...blogPhotos, ...blogPhotos].map((p) => (
+        <li><img src={p.src} alt="" width="640" height="427" loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+  <div class="blog-banner__text">
+    <p class="eyebrow">PORCHブログ</p>
+    <h2 id="blog-title" class="blog-banner__title">英語が、好きになる読みもの。</h2>
+    <p class="blog-banner__lead">講師とスタッフが、英語のことや<br class="sp-only" />教室の毎日を書いています。</p>
+    <Button href="#blog" class="blog-banner__btn">ブログの記事を読む</Button>
+  </div>
+</section>

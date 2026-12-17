@@ -1,0 +1,55 @@
+---
+import { site, journey, aboutPoints } from '../data/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+// ドーナツの弧（91.7%）
+const a = 0.917 * 2 * Math.PI;
+const arc = `M68 18 A50 50 0 1 1 ${(68 + 50 * Math.sin(a)).toFixed(1)} ${(68 - 50 * Math.cos(a)).toFixed(1)}`;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__lead">英語で一度つまずいた大人のための、PORCH English。<br />好きになるから続く。続くから、話せるようになる。</p>
+      <h1 id="hero-title" class="hero__title">好きになったら、<br />英語は話せる。</h1>
+      <ol class="journey" aria-label="PORCHで英語が話せるまで">
+        {journey.map((j, i) => (
+          <li class:list={['journey__item', { 'is-start': i === 0, 'is-goal': i === journey.length - 1 }]}>
+            <span class="journey__dot" aria-hidden="true"></span>
+            <span class="journey__title">{j.title}</span>
+            <span class="journey__text">{j.text}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="hero__cta">
+        <p class="badge-gold">英語で挫折したことがある方ほど、まずは無料体験へ</p>
+        <Button href={site.trialUrl} variant="hero">無料体験レッスンに申し込む</Button>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img class="hero__photo" src="/images/hero-sarah.webp" alt="ノートとペンを手に笑顔で上を見る講師" width="1000" height="946" fetchpriority="high" />
+      <p class="hero__name">PORCH English 講師<br />Sarah Bennett</p>
+      <figure class="stat">
+        <figcaption class="stat__head"><span>体験会に参加した方のうち</span><strong>英語が<em>好き</em>になった人</strong></figcaption>
+        <div class="stat__ring" role="img" aria-label="91.7%">
+          <svg viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="50" fill="none" stroke="#F6DADB" stroke-width="16" /><path d={arc} fill="none" stroke="currentColor" stroke-width="16" /></svg>
+          <span class="stat__num">91.7<small>%</small></span>
+        </div>
+        <p class="stat__note">※自社調べ（2026年11月 プレオープン<br />体験会参加者アンケート）</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="about__card">
+    <div class="about__text">
+      <p class="eyebrow">PORCH Englishとは</p>
+      <h2 id="about-title" class="about__title">英語で<em>「一度挫折した」</em><br />大人のための英会話教室です。</h2>
+    </div>
+    <ul class="about__points">
+      {aboutPoints.map((p) => (
+        <li><Icon name={p.icon} size={30} /><span>{p.text}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>

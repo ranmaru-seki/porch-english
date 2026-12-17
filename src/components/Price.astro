@@ -1,0 +1,40 @@
+---
+import { plans, extraCosts } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section price" id="price" aria-labelledby="price-title">
+  <div class="container">
+    <p class="eyebrow">PORCHの料金</p>
+    <h2 id="price-title" class="h2">月謝制で、かかる費用が<br class="sp-only" />ひと目でわかります</h2>
+    <div class="plans">
+      {plans.map((p) => (
+        <article class:list={['plan', { 'plan--dark': p.dark }]}>
+          <p class="plan__tag">{p.tag}</p>
+          <div class="plan__body">
+            <div class="plan__head">
+              <span class="plan__icon"><Icon name={p.icon} size={24} /></span>
+              <div><h3 class="plan__name">{p.name}</h3><p class="plan__sub">{p.sub}</p></div>
+            </div>
+            <p class="plan__price"><strong>{p.price}</strong><span>/月</span></p>
+            <p class="plan__per">{p.per}</p>
+            <ul class="plan__points">{p.points.map((pt) => <li><Icon name="check" size={16} stroke={2.5} />{pt}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="extra">
+      <p class="extra__title">月謝のほかに<br class="pc-only" />かかる費用</p>
+      <ul class="extra__list">
+        {extraCosts.map((c) => (
+          <li class:list={['extra__item', { 'is-hl': c.highlight }]}>
+            <span class="extra__name">{c.name}</span>
+            {c.before && <s class="extra__before">{c.before}</s>}
+            <span class="extra__price">{c.price}</span>
+            <span class="extra__note">{c.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="note">※表示はすべて税込です。</p>
+  </div>
+</section>

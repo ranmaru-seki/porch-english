@@ -1,0 +1,26 @@
+---
+import { site, footerLinks } from '../data/site';
+import Button from './Button.astro';
+---
+<section class="cta" id="trial" aria-label="無料体験レッスンのお申し込み">
+  <Button href={site.trialUrl} variant="teal-white" class="cta__btn">無料体験レッスンに申し込む</Button>
+</section>
+
+<footer class="footer">
+  <div class="footer__hero">
+    <img src="/images/footer.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+    <div class="footer__msg container">
+      <p class="footer__title">好きになったら、<br />英語は話せる。</p>
+      <p>まずは約35分の無料体験から。教室でもオンラインでも受けられます。</p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <nav aria-label="フッターメニュー"><ul class="footer__links">{footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+    <p class="footer__copy"><small>© PORCH English　※このサイトはポートフォリオ用の架空の英会話教室です。</small></p>
+  </div>
+</footer>
+
+<div class="fixed-bar" aria-label="お申し込み">
+  <a class="fixed-bar__online" href={site.onlineUrl}>オンライン受講</a>
+  <Button href={site.trialUrl} class="fixed-bar__trial">無料体験を予約する</Button>
+</div>

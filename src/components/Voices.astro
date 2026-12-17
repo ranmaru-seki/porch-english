@@ -1,0 +1,21 @@
+---
+import { voices } from '../data/site';
+import Icon from './Icon.astro';
+import Slider from './Slider.astro';
+---
+<section class="section voices" id="voices" aria-labelledby="voices-title">
+  <div class="container">
+    <p class="eyebrow">体験者の声</p>
+    <h2 id="voices-title" class="h2">一度あきらめた英語を、<br class="sp-only" />好きになれた瞬間</h2>
+    <Slider label="体験者の声" count={voices.length} unit="件">
+      {voices.map((v) => (
+        <li class="voice slider__item">
+          <div class="voice__who"><span class="voice__avatar"><Icon name="user-round" size={20} /></span>{v.who}</div>
+          <p class="voice__title">{v.title}</p>
+          <p class="voice__body">{v.body}</p>
+        </li>
+      ))}
+    </Slider>
+    <p class="note">※プレオープン体験会の参加者アンケートより（ポートフォリオ用の架空の声です）</p>
+  </div>
+</section>

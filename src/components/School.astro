@@ -1,0 +1,15 @@
+---
+import { schoolInfo } from '../data/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+<section class="school" id="school" aria-labelledby="school-title">
+  <img class="school__img" src="/images/school.webp" alt="木のぬくもりがある明るい教室で話す生徒たち" width="1920" height="1281" loading="lazy" decoding="async" />
+  <div class="school__card">
+    <p class="eyebrow">PORCHの教室</p>
+    <h2 id="school-title" class="h2">仕事帰りに、ふらっと寄れる<br />国分寺駅前の教室</h2>
+    <p class="school__text">JR国分寺駅 北口から徒歩3分。平日は22時まで開いているので、仕事帰りにも通えます。カフェのような明るい教室で、少人数でもマンツーマンでも受講できます。</p>
+    <ul class="school__info">{schoolInfo.map((s) => <li><Icon name={s.icon} size={20} />{s.text}</li>)}</ul>
+    <Button href="#school">教室について詳しく知る</Button>
+  </div>
+</section>

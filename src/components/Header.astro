@@ -1,0 +1,45 @@
+---
+import { site, nav } from '../data/site';
+import Icon from './Icon.astro';
+---
+<header class="header">
+  <div class="header__inner">
+    <a href="/" class="logo" aria-label="PORCH English トップへ">
+      <span class="logo__tag">{site.tagline}</span>
+      <span class="logo__name">PORCH English</span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="header__actions">
+      <a class="header__login" href={site.loginUrl}>会員様ログイン</a>
+      <a class="hbtn hbtn--gold" href={site.onlineUrl}>オンライン受講</a>
+      <a class="hbtn hbtn--teal" href={site.trialUrl}><span class="pc-only">無料体験レッスンは<br />こちら</span><span class="sp-only">無料体験</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
+        <Icon name="menu" size={22} class="menu-btn__open" />
+        <Icon name="x" size={22} class="menu-btn__close" />
+      </button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    <a class="hbtn hbtn--gold drawer__btn" href={site.onlineUrl}>オンライン受講</a>
+    <a class="drawer__login" href={site.loginUrl}>会員様ログイン</a>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const drawer = document.getElementById('drawer');
+  if (btn && drawer) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      drawer.hidden = !open;
+      document.body.classList.toggle('is-locked', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+</script>

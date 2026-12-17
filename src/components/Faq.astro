@@ -1,0 +1,20 @@
+---
+import { faqs } from '../data/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <p class="eyebrow center">よくある質問</p>
+    <h2 id="faq-title" class="h2 center">はじめての方から<br class="sp-only" />よくいただく質問</h2>
+    <div class="faq__list">
+      {faqs.map((f, i) => (
+        <details class="qa" open={i === 0}>
+          <summary><span class="qa__mark qa__mark--q">Q</span><span class="qa__q">{f.q}</span><Icon name="plus" size={20} stroke={2.5} class="qa__toggle" /></summary>
+          <div class="qa__a"><span class="qa__mark qa__mark--a">A</span><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+    <div class="center"><Button href="#faq" variant="outline">よくある質問をもっと見る</Button></div>
+  </div>
+</section>

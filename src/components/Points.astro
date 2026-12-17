@@ -1,0 +1,20 @@
+---
+import { points } from '../data/site';
+import Button from './Button.astro';
+---
+<section class="section points" id="points" aria-labelledby="points-title">
+  <div class="container">
+    <p class="eyebrow">PORCHの強み</p>
+    <h2 id="points-title" class="h2">挫折しない、PORCHの3つの工夫</h2>
+    <ul class="points__list">
+      {points.map((p) => (
+        <li class="point">
+          <img src={p.img} alt={p.alt} width="760" height="507" loading="lazy" decoding="async" />
+          <h3 class="point__title" set:html={p.title.replace('\n', '<br />')} />
+          <p class="point__text">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="center"><Button href="#points">PORCHの強みについて知る</Button></div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { news } from '../data/site';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+<section class="section news" aria-labelledby="news-title">
+  <div class="container news__inner">
+    <div class="news__head">
+      <p class="eyebrow">お知らせ</p>
+      <h2 id="news-title" class="h2">PORCHからの<br class="pc-only" />最新情報</h2>
+      <Button href="#news" class="pc-only-flex">お知らせ一覧へ</Button>
+    </div>
+    <ul class="news__list">
+      {news.map((n) => (
+        <li>
+          <a href="#news" class="news__item">
+            <time datetime={n.iso}>{n.date}</time>
+            <span class:list={['news__cat', `news__cat--${n.tone}`]}>{n.cat}</span>
+            <span class="news__title">{n.title}</span>
+            <Icon name="chevron-right" size={18} class="news__chev" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <Button href="#news" variant="outline" class="sp-only-flex">お知らせ一覧へ</Button>
+  </div>
+</section>

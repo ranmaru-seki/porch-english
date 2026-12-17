@@ -1,0 +1,36 @@
+---
+import { steps } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section reasons" aria-labelledby="reasons-title">
+  <div class="container">
+    <div class="reasons__box">
+      <div class="reasons__head">
+        <div>
+          <p class="eyebrow">PORCHの学び方</p>
+          <h2 id="reasons-title" class="h2">挫折した英語が、<br />一段ずつ「話せる」へ。</h2>
+          <p class="reasons__intro">いきなり話そうとしなくて大丈夫。好きになるところから、<br class="pc-only" />4つの段をのぼっていきます。</p>
+        </div>
+        <p class="reasons__scale" aria-hidden="true"><span>挫折</span><i></i><span>話せる</span></p>
+      </div>
+      <ol class="stairs">
+        {steps.map((s, i) => (
+          <li class="stair" style={`--i:${i}`}>
+            <div class="stair__top">
+              <span class="stair__icon"><Icon name={s.icon} size={18} /></span>
+              <span class="stair__num">ステップ{i + 1}</span>
+            </div>
+            <p class="stair__title">{s.title}</p>
+            <p class="stair__text">{s.text}</p>
+            {i === steps.length - 1 && <span class="stair__goal">ゴール</span>}
+          </li>
+        ))}
+      </ol>
+      <ol class="stair-list">
+        {steps.map((s, i) => (
+          <li><span class="stair-list__num">{i + 1}</span><div><p class="stair-list__title">{s.title}</p><p class="stair-list__text">{s.text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
