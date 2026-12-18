@@ -25,7 +25,7 @@ import Icon from './Icon.astro';
               <p class="course__text">{c.text}</p>
               <p class="course__for">こんな方におすすめ</p>
               <ul class="checks">{c.for.map((f) => <li><span class="checks__box"><Icon name="check" size={12} stroke={3} /></span>{f}</li>)}</ul>
-              <Button href={`#course-${c.id}`}><span class="pc-only">{c.name}について</span><span class="sp-only">このコースを</span>詳しく知る</Button>
+              <Button href={`/course/#${c.id}`}><span class="pc-only">{c.name}について</span><span class="sp-only">このコースを</span>詳しく知る</Button>
             </div>
           </article>
         ))}

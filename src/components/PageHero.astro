@@ -1,0 +1,19 @@
+---
+// 下層ページの見出し帯（赤い面＋パンくず）
+interface Props { title: string; lead?: string; crumbs?: { label: string; href?: string }[] }
+const { title, lead, crumbs = [] } = Astro.props;
+const trail = [{ label: 'トップ', href: '/' }, ...crumbs, { label: title }];
+---
+<div class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="現在地">
+      <ol>
+        {trail.map((c, i) => (
+          <li>{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <h1 class="page-hero__title">{title}</h1>
+    {lead && <p class="page-hero__lead" set:html={lead} />}
+  </div>
+</div>

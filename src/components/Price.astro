@@ -1,6 +1,7 @@
 ---
 import { plans, extraCosts } from '../data/site';
 import Icon from './Icon.astro';
+import Button from './Button.astro';
 ---
 <section class="section price" id="price" aria-labelledby="price-title">
   <div class="container">
@@ -36,5 +37,6 @@ import Icon from './Icon.astro';
       </ul>
     </div>
     <p class="note">※表示はすべて税込です。</p>
+    {!Astro.props.hideMore && <div class="center price__more"><Button href="/course/#price" variant="outline">料金・受講ルールを詳しく見る</Button></div>}
   </div>
 </section>

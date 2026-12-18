@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Button from '../../../components/Button.astro';
+import Icon from '../../../components/Icon.astro';
+---
+<Base title="ご予約を受け付けました" description="無料体験レッスンのご予約を受け付けました。">
+  <Header />
+  <main id="main" class="thanks">
+    <div class="container container--narrow thanks__inner">
+      <span class="thanks__icon"><Icon name="mail" size={36} /></span>
+      <h1 class="thanks__title">ご予約を受け付けました</h1>
+      <p class="thanks__text">ありがとうございます。1営業日以内に、体験の日時をメールでお知らせします。<br />当日は手ぶらでお越しください。</p>
+      <ol class="thanks__next">
+        <li><strong>予約確定のメールが届く</strong>届かない場合は、迷惑メールフォルダもご確認ください。</li>
+        <li><strong>当日、教室へ（またはオンラインで）</strong>開始5分前を目安にお越しください。</li>
+      </ol>
+      <p class="form-note">※このサイトはポートフォリオ用です。実際には予約は送信されていません。</p>
+      <div class="thanks__btns">
+        <Button href="/">トップページへ戻る</Button>
+        <Button href="/course/" variant="outline">コース・料金を見る</Button>
+      </div>
+    </div>
+  </main>
+  <Footer cta={false} />
+</Base>

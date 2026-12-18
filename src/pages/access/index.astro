@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { access } from '../../data/site';
+---
+<Base title="教室・アクセス" description="JR国分寺駅 北口から徒歩3分。平日は22時まで開いている、カフェのような明るい教室です。オンライン受講も同じ講師・同じ内容で受けられます。">
+  <Header />
+  <main id="main">
+    <PageHero title="教室・アクセス" lead="国分寺駅 北口から徒歩3分。<br class='sp-only' />平日は22時まで開いているので、<br class='pc-only' />仕事帰りにも寄れます。" />
+
+    <section class="section" aria-labelledby="room-title">
+      <div class="container">
+        <p class="eyebrow">教室のようす</p>
+        <h2 id="room-title" class="h2">ふらっと寄りたくなる、<br class="sp-only" />明るい教室です</h2>
+        <ul class="features">
+          {access.features.map((f) => (
+            <li class="feature">
+              <img src={f.img} alt={f.alt} width="1200" height="800" loading="lazy" decoding="async" />
+              <h3 class="feature__title">{f.title}</h3>
+              <p class="feature__text">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--gray" aria-labelledby="info-title">
+      <div class="container">
+        <p class="eyebrow">アクセス</p>
+        <h2 id="info-title" class="h2">{access.name}</h2>
+        <div class="info">
+          <dl class="info__list">
+            <div><dt><Icon name="map-pin" size={20} />住所</dt><dd>{access.address}</dd></div>
+            <div><dt><Icon name="train-front" size={20} />最寄り駅</dt><dd>{access.station}</dd></div>
+            <div><dt><Icon name="clock" size={20} />営業時間</dt><dd><ul class="info__hours">{access.hours.map((h) => <li><span>{h.day}</span>{h.time}</li>)}</ul></dd></div>
+            <div><dt><Icon name="phone" size={20} />電話</dt><dd>{access.tel}</dd></div>
+          </dl>
+          <div class="info__map">
+            <iframe title="国分寺駅周辺の地図" src="https://www.google.com/maps?q=%E5%9B%BD%E5%88%86%E5%AF%BA%E9%A7%85&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <p class="note">※ポートフォリオ用の架空の教室です。地図は国分寺駅の周辺を表示しています。</p>
+
+        <h3 class="route__title">駅からの行き方</h3>
+        <ol class="route">
+          {access.route.map((r, i) => (
+            <li class="route__step">
+              <span class="route__num">{i + 1}</span>
+              <p class="route__name">{r.title}</p>
+              <p class="route__text">{r.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section online" aria-labelledby="online-title">
+      <div class="container online__inner">
+        <div>
+          <p class="eyebrow">オンライン受講</p>
+          <h2 id="online-title" class="h2">遠くに住んでいても、<br />忙しい日でも</h2>
+          <p class="online__text">オンラインでも、教室と同じ講師・同じ内容で受講できます。毎回のレッスンごとに、教室とオンラインを選べます。</p>
+        </div>
+        <ul class="online__list">
+          <li><Icon name="laptop" size={22} />パソコン・タブレット・スマートフォンで受講できます</li>
+          <li><Icon name="calendar-check" size={22} />開始1時間前まで、教室からオンラインへ切り替えOK</li>
+          <li><Icon name="repeat" size={22} />通信が5分以上切れたら、無料で振り替えます</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

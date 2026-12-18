@@ -1,6 +1,8 @@
 ---
 import { site, nav } from '../data/site';
 import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
 ---
 <header class="header">
   <div class="header__inner">
@@ -9,7 +11,7 @@ import Icon from './Icon.astro';
       <span class="logo__name">PORCH English</span>
     </a>
     <nav class="gnav" aria-label="メインメニュー">
-      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      <ul>{nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
     </nav>
     <div class="header__actions">
       <a class="header__login" href={site.loginUrl}>会員様ログイン</a>
@@ -22,7 +24,7 @@ import Icon from './Icon.astro';
     </div>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    <ul>{nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
     <a class="hbtn hbtn--gold drawer__btn" href={site.onlineUrl}>オンライン受講</a>
     <a class="drawer__login" href={site.loginUrl}>会員様ログイン</a>
   </div>

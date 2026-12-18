@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import { teachers } from '../../data/site';
+const [lead, ...rest] = teachers;
+---
+<Base title="講師紹介" description="代表の早瀬をはじめ、日本人講師とネイティブ講師あわせて10名。全員が日本語での質問にも答えながら、あなたのペースで進めます。">
+  <Header />
+  <main id="main">
+    <PageHero title="講師紹介" lead="日本人講師とネイティブ講師、あわせて10名。<br />わからないことは、どの講師にも日本語で質問できます。" />
+
+    <section class="section leader" aria-labelledby="leader-title">
+      <div class="container leader__inner">
+        <img class="leader__img" src={`/images/teacher-${lead.img}.webp`} alt={`代表講師 ${lead.name}`} width="260" height="260" decoding="async" />
+        <div class="leader__body">
+          <p class="eyebrow">代表あいさつ</p>
+          <h2 id="leader-title" class="h2">英語が苦手だった私だから、<br />伝えられることがあります</h2>
+          <div class="leader__text">
+            <p>学生のころ、英語の授業で当てられるのが怖くて、教科書の後ろに隠れていました。テストの点も悪く、「自分には向いていない」と、一度は英語をあきらめました。</p>
+            <p>変わったのは、社会人になってから。好きな洋楽の歌詞の意味を知りたくて調べているうちに、気づけば英語が楽しくなっていました。好きになると、不思議と続きます。続けるうちに、話せるようになっていました。</p>
+            <p>PORCHは、そんな「遠回りした大人」のための教室です。上手に話せなくても大丈夫。まずは好きな話題で、ひと言から始めましょう。</p>
+          </div>
+          <p class="leader__sign">代表・日本人講師　<strong>{lead.name}</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--gray tlist" aria-labelledby="tlist-title">
+      <div class="container">
+        <p class="eyebrow">講師一覧</p>
+        <h2 id="tlist-title" class="h2">あなたの「好き」に<br class="sp-only" />くわしい講師がきっといます</h2>
+        <ul class="tcards">
+          {rest.map((t) => (
+            <li class="tcard">
+              <div class="tcard__head">
+                <img src={`/images/teacher-${t.img}.webp`} alt="" width="260" height="260" loading="lazy" decoding="async" />
+                <div>
+                  <p class="tcard__role">{t.role}</p>
+                  <h3 class="tcard__name">{t.name}</h3>
+                  <p class="tcard__from">出身：{t.from}</p>
+                </div>
+              </div>
+              <p class="tcard__msg">{t.msg}</p>
+              <dl class="tcard__meta">
+                <div><dt>得意なコース</dt><dd><ul class="tcard__tags">{t.tags.map((g) => <li>{g}</li>)}</ul></dd></div>
+                <div><dt>好きなもの</dt><dd>{t.like}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <p class="note">※マンツーマンでは、毎回お好きな講師を指名できます。</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

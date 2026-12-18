@@ -1,10 +1,12 @@
 ---
 import { site, footerLinks } from '../data/site';
 import Button from './Button.astro';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
 ---
-<section class="cta" id="trial" aria-label="無料体験レッスンのお申し込み">
+{cta && <section class="cta" aria-label="無料体験レッスンのお申し込み">
   <Button href={site.trialUrl} variant="teal-white" class="cta__btn">無料体験レッスンに申し込む</Button>
-</section>
+</section>}
 
 <footer class="footer">
   <div class="footer__hero">
@@ -20,7 +22,7 @@ import Button from './Button.astro';
   </div>
 </footer>
 
-<div class="fixed-bar" aria-label="お申し込み">
+{cta && <div class="fixed-bar" aria-label="お申し込み">
   <a class="fixed-bar__online" href={site.onlineUrl}>オンライン受講</a>
   <Button href={site.trialUrl} class="fixed-bar__trial">無料体験を予約する</Button>
-</div>
+</div>}

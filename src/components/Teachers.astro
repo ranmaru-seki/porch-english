@@ -1,6 +1,7 @@
 ---
 import { teachers } from '../data/site';
 import Slider from './Slider.astro';
+import Button from './Button.astro';
 ---
 <section class="section teachers" id="teachers" aria-labelledby="teachers-title">
   <div class="container">
@@ -16,5 +17,6 @@ import Slider from './Slider.astro';
         </li>
       ))}
     </Slider>
+    <div class="center teachers__more"><Button href="/teachers/" variant="outline">講師紹介をもっと見る</Button></div>
   </div>
 </section>

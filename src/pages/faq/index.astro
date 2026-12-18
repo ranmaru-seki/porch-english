@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Button from '../../components/Button.astro';
+import { faqCategories, access } from '../../data/site';
+---
+<Base title="よくある質問" description="無料体験、料金・お支払い、レッスン・振替、オンライン受講について、よくいただく質問にお答えします。">
+  <Header />
+  <main id="main">
+    <PageHero title="よくある質問" lead="はじめての方から、よくいただく質問をまとめました。" />
+
+    <nav class="jump container" aria-label="質問のカテゴリ">
+      <ul>{faqCategories.map((c) => <li><a href={`#${c.id}`}><span>{c.label}</span><Icon name="chevron-right" size={16} stroke={2.5} /></a></li>)}</ul>
+    </nav>
+
+    <div class="section faq-page">
+      <div class="container container--narrow">
+        {faqCategories.map((c) => (
+          <section class="faq-cat" id={c.id} aria-labelledby={`${c.id}-title`}>
+            <h2 id={`${c.id}-title`} class="faq-cat__title">{c.label}</h2>
+            <div class="faq__list">
+              {c.items.map((f) => (
+                <details class="qa">
+                  <summary><span class="qa__mark qa__mark--q">Q</span><span class="qa__q">{f.q}</span><Icon name="plus" size={20} stroke={2.5} class="qa__toggle" /></summary>
+                  <div class="qa__a"><span class="qa__mark qa__mark--a">A</span><p>{f.a}</p></div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <div class="ask">
+          <p class="ask__title">ほかに気になることがあれば、<br class="sp-only" />お気軽にどうぞ</p>
+          <p class="ask__text">無料体験のカウンセリングでも、なんでも質問できます。お電話でも受け付けています。</p>
+          <p class="ask__tel"><Icon name="phone" size={20} />{access.tel}</p>
+          <Button href="/trial/">無料体験を予約する</Button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>

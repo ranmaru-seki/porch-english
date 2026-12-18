@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import '../styles/pages.css';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string }
-const { title = `${site.name}｜${site.tagline} 国分寺の大人の英会話教室`, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; preloadHero?: boolean }
+const { title: pageTitle, description = site.description, preloadHero = false } = Astro.props;
+const title = pageTitle ? `${pageTitle}｜${site.name} 国分寺の大人の英会話教室` : `${site.name}｜${site.tagline} 国分寺の大人の英会話教室`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/images/og.jpg', Astro.site);
 ---
@@ -27,7 +29,7 @@ const ogImage = new URL('/images/og.jpg', Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/images/hero-sarah.webp" fetchpriority="high" />
+    {preloadHero && <link rel="preload" as="image" href="/images/hero-sarah.webp" fetchpriority="high" />}
   </head>
   <body>
     <a class="skip" href="#main">本文へスキップ</a>

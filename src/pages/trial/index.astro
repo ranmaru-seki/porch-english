@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { courses, trialFlow, trialPromises } from '../../data/site';
+const times = ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+---
+<Base title="無料体験レッスンのご予約" description="約35分の無料体験レッスン（カウンセリング10分＋1対1のミニレッスン25分）。教室でもオンラインでも受けられます。入会のおすすめはしません。">
+  <Header />
+  <main id="main">
+    <PageHero title="無料体験レッスンのご予約" lead="カウンセリング10分＋ミニレッスン25分。<br class='sp-only' />教室でもオンラインでも受けられます。" />
+
+    <section class="section trial-intro" aria-labelledby="flow-title">
+      <div class="container">
+        <ul class="promise-chips">{trialPromises.map((p) => <li><Icon name="circle-check" size={18} />{p}</li>)}</ul>
+        <h2 id="flow-title" class="h2 center">体験レッスンの流れ</h2>
+        <ol class="tflow">
+          {trialFlow.map((f, i) => (
+            <li class="tflow__step">
+              <span class="tflow__num">{i + 1}</span>
+              <p class="tflow__name">{f.title}{f.time && <span class="tflow__time">{f.time}</span>}</p>
+              <p class="tflow__text">{f.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--gray" aria-labelledby="form-title">
+      <div class="container container--narrow">
+        <h2 id="form-title" class="h2 center">予約フォーム</h2>
+        <p class="form-note center">※このサイトはポートフォリオ用です。入力した内容は送信されません。</p>
+        <form class="form" id="trial-form" novalidate>
+          <fieldset class="field">
+            <legend class="field__label">受講方法<span class="req">必須</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="style" value="教室" required checked /><span>教室（国分寺）</span></label>
+              <label class="choice"><input type="radio" name="style" value="オンライン" /><span>オンライン</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="course">気になるコース<span class="opt">任意</span></label>
+            <select id="course" name="course">
+              <option value="">まだ決めていない</option>
+              {courses.map((c) => <option>{c.name}</option>)}
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">希望日時<span class="req">必須</span></legend>
+            {[1, 2].map((n) => (
+              <div class="date-row">
+                <span class="date-row__label">第{n}希望{n === 2 && <span class="opt">任意</span>}</span>
+                <input type="date" name={`date${n}`} aria-label={`第${n}希望の日付`} required={n === 1} />
+                <select name={`time${n}`} aria-label={`第${n}希望の時間`} required={n === 1}>
+                  <option value="">時間を選ぶ</option>
+                  {times.map((t) => <option>{t}</option>)}
+                </select>
+              </div>
+            ))}
+            <p class="field__hint">水曜日は定休日です。土日は17:00開始までのご案内です。</p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="name">お名前<span class="req">必須</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="例）国分 花子" required />
+          </div>
+          <div class="field">
+            <label class="field__label" for="kana">ふりがな<span class="req">必須</span></label>
+            <input id="kana" name="kana" type="text" placeholder="例）こくぶ はなこ" required />
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">メールアドレス<span class="req">必須</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例）hanako@example.com" required />
+            <p class="field__hint">予約確定のご連絡をお送りします。</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="tel">電話番号<span class="opt">任意</span></label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" />
+            <p class="field__hint">当日の連絡用です。勧誘の電話はかけません。</p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">英語の経験<span class="opt">任意</span></legend>
+            <div class="choices choices--stack">
+              <label class="choice"><input type="radio" name="level" value="1" /><span>学生のとき以来、ほとんど使っていない</span></label>
+              <label class="choice"><input type="radio" name="level" value="2" /><span>単語なら少し出てくる</span></label>
+              <label class="choice"><input type="radio" name="level" value="3" /><span>簡単な会話ならできる</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="message">話せるようになりたい場面・ご質問<span class="opt">任意</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="例）好きな海外ドラマの話を、英語でできるようになりたいです"></textarea>
+          </div>
+
+          <div class="field field--agree">
+            <label class="check"><input type="checkbox" name="agree" required data-label="プライバシーポリシーへの同意" /><span><a href="#privacy">プライバシーポリシー</a>に同意する</span></label>
+          </div>
+
+          <p class="form__error" role="alert" hidden></p>
+          <button class="btn btn--red form__submit" type="submit">
+            <span>この内容で予約する</span>
+            <svg class="btn__arrow" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" /><path d="M9.5 7l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <Footer cta={false} />
+</Base>
+
+<script>
+  // デモ用：入力をチェックして、問題がなければ完了ページへ（データは送信しない）
+  const form = document.querySelector<HTMLFormElement>('#trial-form');
+  const error = form?.querySelector<HTMLElement>('.form__error');
+  const labelOf = (el: HTMLElement) => {
+    if (el.dataset.label) return el.dataset.label;
+    const field = el.closest('.field');
+    const label = field?.querySelector('.field__label');
+    return label ? label.childNodes[0].textContent?.trim() : '';
+  };
+  // 過去の日付と水曜日は選べないようにする
+  const today = new Date();
+  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate() + 0).padStart(2, '0')}`;
+  form?.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((input) => {
+    input.min = ymd(today);
+    input.addEventListener('change', () => {
+      const d = input.valueAsDate;
+      input.setCustomValidity(d && d.getUTCDay() === 3 ? '水曜日は定休日です。ほかの日を選んでください。' : '');
+    });
+  });
+  // 入力し直したら赤い枠を消す
+  const clear = (ev: Event) => {
+    const t = ev.target as HTMLInputElement;
+    if (t.classList.contains('is-invalid') && t.checkValidity()) { t.classList.remove('is-invalid'); t.removeAttribute('aria-invalid'); }
+  };
+  form?.addEventListener('input', clear);
+  form?.addEventListener('change', clear);
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select, textarea')).filter((el) => !el.checkValidity());
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    if (invalid.length && error) {
+      invalid.forEach((el) => { el.classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true'); });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => { if (!invalid.includes(el as HTMLInputElement)) el.removeAttribute('aria-invalid'); });
+      const names = Array.from(new Set(invalid.map(labelOf))).filter(Boolean);
+      const custom = invalid.find((el) => el.validity.customError);
+      error.textContent = `入力内容を確認してください：${names.join('、')}` + (custom ? `（${custom.validationMessage}）` : '');
+      error.hidden = false;
+      invalid[0].focus();
+      return;
+    }
+    window.location.href = '/trial/thanks/';
+  });
+</script>

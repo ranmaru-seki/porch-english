@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Price from '../../components/Price.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import { courses, lessonRules, site } from '../../data/site';
+---
+<Base title="コース・料金" description="日常英会話・ビジネス・旅行・発音・TOEIC/英検対策の5コース。月謝制で、教材費・管理費は0円。前日20時までアプリで振替できます。">
+  <Header />
+  <main id="main">
+    <PageHero title="コース・料金" lead="目的に合わせて、5つのコースから選べます。<br />料金はどのコースも同じで、少人数グループかマンツーマンかで決まります。" />
+
+    <nav class="jump container" aria-label="コースを選ぶ">
+      <ul>
+        {courses.map((c) => <li><a href={`#${c.id}`}><span>{c.name}</span><Icon name="chevron-right" size={16} stroke={2.5} /></a></li>)}
+        <li><a href="#price"><span>料金</span><Icon name="chevron-right" size={16} stroke={2.5} /></a></li>
+      </ul>
+    </nav>
+
+    <section class="section course-list" aria-label="コース一覧">
+      <div class="container">
+        {courses.map((c, i) => (
+          <article class="cdetail" id={c.id} aria-labelledby={`${c.id}-title`}>
+            <div class="cdetail__media">
+              <img src={c.img} alt={c.alt} width="960" height="720" loading={i < 1 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+            <div class="cdetail__body">
+              <p class="course__lead"><span>{c.lead}</span><span class="course__tag">{c.tag}</span></p>
+              <h2 id={`${c.id}-title`} class="cdetail__name">{c.name}</h2>
+              <p class="cdetail__text">{c.text}</p>
+              <dl class="cdetail__meta">
+                <div><dt>こんな方に</dt><dd>{c.level}</dd></div>
+                <div><dt>目安</dt><dd>{c.goal}</dd></div>
+              </dl>
+              <p class="course__for">こんな方におすすめ</p>
+              <ul class="checks">{c.for.map((f) => <li><span class="checks__box"><Icon name="check" size={12} stroke={3} /></span>{f}</li>)}</ul>
+            </div>
+            <div class="cflow">
+              <h3 class="cflow__title">40分のレッスンの流れ（例）</h3>
+              <ol class="cflow__list">
+                {c.flow.map((f) => <li><p class="cflow__name">{f.title}</p><p class="cflow__text">{f.text}</p></li>)}
+              </ol>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <Price hideMore />
+
+    <section class="section rules" aria-labelledby="rules-title">
+      <div class="container">
+        <p class="eyebrow">受講のルール</p>
+        <h2 id="rules-title" class="h2">忙しい大人でも、<br class="sp-only" />続けやすいしくみです</h2>
+        <ul class="rules__list">
+          {lessonRules.map((r) => (
+            <li class="rule">
+              <span class="rule__icon"><Icon name={r.icon} size={24} /></span>
+              <h3 class="rule__title">{r.title}</h3>
+              <p class="rule__text">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="center rules__more">
+          <Button href="/faq/#lesson" variant="outline">レッスン・振替のよくある質問</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
