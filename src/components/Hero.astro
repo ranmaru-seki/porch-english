@@ -2,9 +2,9 @@
 import { site, journey, aboutPoints } from '../data/site';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-// ドーナツの弧（91.7%）
-const a = 0.917 * 2 * Math.PI;
-const arc = `M68 18 A50 50 0 1 1 ${(68 + 50 * Math.sin(a)).toFixed(1)} ${(68 - 50 * Math.cos(a)).toFixed(1)}`;
+// ドーナツの弧（91.7%）：円周 2πr に対して、残り 8.3% 分だけ線をずらす
+const rate = 91.7;
+const circ = 2 * Math.PI * 50;
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
@@ -28,11 +28,11 @@ const arc = `M68 18 A50 50 0 1 1 ${(68 + 50 * Math.sin(a)).toFixed(1)} ${(68 - 5
     <div class="hero__visual">
       <img class="hero__photo" src="/images/hero-sarah.webp" alt="眼鏡をかけて楽しそうに笑う講師" width="1330" height="1400" fetchpriority="high" />
       <p class="hero__name">PORCH English 講師<br />Sarah Bennett</p>
-      <figure class="stat">
+      <figure class="stat" data-stat>
         <figcaption class="stat__head"><span>体験会に参加した方のうち</span><strong>英語が<em>好き</em>になった人</strong></figcaption>
         <div class="stat__ring" role="img" aria-label="91.7%">
-          <svg viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="50" fill="none" stroke="#F6DADB" stroke-width="16" /><path d={arc} fill="none" stroke="currentColor" stroke-width="16" /></svg>
-          <span class="stat__num">91.7<small>%</small></span>
+          <svg viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="50" fill="none" stroke="#F6DADB" stroke-width="16" /><circle class="stat__arc" cx="68" cy="68" r="50" fill="none" stroke="currentColor" stroke-width="16" transform="rotate(-90 68 68)" stroke-dasharray={circ.toFixed(2)} stroke-dashoffset={(circ * (1 - rate / 100)).toFixed(2)} /></svg>
+          <span class="stat__num"><span data-count={rate}>{rate}</span><small>%</small></span>
         </div>
         <p class="stat__note">※自社調べ（2026年11月 プレオープン<br />体験会参加者アンケート）</p>
       </figure>
@@ -53,3 +53,35 @@ const arc = `M68 18 A50 50 0 1 1 ${(68 + 50 * Math.sin(a)).toFixed(1)} ${(68 - 5
     </ul>
   </div>
 </section>
+
+<script>
+  // 91.7% のカウントアップ（ドーナツの弧も一緒に伸ばす）
+  const stat = document.querySelector<HTMLElement>('[data-stat]');
+  const num = stat?.querySelector<HTMLElement>('[data-count]');
+  const arc = stat?.querySelector<SVGCircleElement>('.stat__arc');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (stat && num && arc && !reduce) {
+    const target = Number(num.dataset.count);
+    const circ = Number(arc.getAttribute('stroke-dasharray'));
+    const set = (v: number) => {
+      num.textContent = v.toFixed(1);
+      arc.style.strokeDashoffset = String(circ * (1 - v / 100));
+    };
+    set(0);
+    const run = () => {
+      const dur = 1600;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        set(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(run, 300); }
+    }, { threshold: 0.5 });
+    io.observe(stat);
+  }
+</script>

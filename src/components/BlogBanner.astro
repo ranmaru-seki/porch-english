@@ -3,7 +3,7 @@ import { blogPhotos } from '../data/site';
 import Button from './Button.astro';
 ---
 <section class="blog-banner" aria-labelledby="blog-title">
-  <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true" data-marquee>
     <ul class="marquee__track">
       {[...blogPhotos, ...blogPhotos].map((p) => (
         <li><img src={p.src} alt="" width="640" height="427" loading="lazy" decoding="async" /></li>
@@ -17,3 +17,40 @@ import Button from './Button.astro';
     <Button href="#blog" class="blog-banner__btn">ブログの記事を読む</Button>
   </div>
 </section>
+
+<script>
+  // 写真の帯：いつもはゆっくり流れ、ページをスクロールした分だけ一時的に速くなる
+  const marquee = document.querySelector<HTMLElement>('[data-marquee]');
+  const track = marquee?.querySelector<HTMLElement>('.marquee__track');
+  if (marquee && track && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    marquee.classList.add('is-js');
+    const BASE_SECONDS = 40;          // 1周（写真6枚分）にかかる秒数
+    let half = track.scrollWidth / 2;
+    let x = 0;
+    let boost = 0;                    // スクロールで足される速さ（倍率）
+    let lastY = window.scrollY;
+    let last = performance.now();
+    let visible = false;
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      boost = Math.min(5, boost + Math.min(80, Math.abs(y - lastY)) * 0.015);
+      lastY = y;
+    }, { passive: true });
+    window.addEventListener('resize', () => { half = track.scrollWidth / 2; });
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      boost *= Math.pow(0.04, dt);    // 1秒でほぼ元の速さに戻る
+      if (visible) {
+        x -= (half / BASE_SECONDS) * (1 + boost) * dt;
+        if (-x >= half) x += half;
+        track.style.transform = `translate3d(${x}px, 0, 0)`;
+      }
+      requestAnimationFrame(frame);
+    };
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(marquee);
+    requestAnimationFrame(frame);
+  }
+</script>

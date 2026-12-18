@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
         </div>
         <p class="reasons__scale" aria-hidden="true"><span>挫折</span><i></i><span>話せる</span></p>
       </div>
-      <ol class="stairs">
+      <ol class="stairs" data-rise>
         {steps.map((s, i) => (
           <li class="stair" style={`--i:${i}`}>
             <div class="stair__top">
@@ -26,11 +26,24 @@ import Icon from './Icon.astro';
           </li>
         ))}
       </ol>
-      <ol class="stair-list">
+      <ol class="stair-list" data-rise>
         {steps.map((s, i) => (
-          <li><span class="stair-list__num">{i + 1}</span><div><p class="stair-list__title">{s.title}</p><p class="stair-list__text">{s.text}</p></div></li>
+          <li style={`--i:${i}`}><span class="stair-list__num">{i + 1}</span><div><p class="stair-list__title">{s.title}</p><p class="stair-list__text">{s.text}</p></div></li>
         ))}
       </ol>
     </div>
   </div>
 </section>
+
+<script>
+  // ステップ1から順番に、下から上がってくる
+  const lists = document.querySelectorAll<HTMLElement>('[data-rise]');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.25 });
+    lists.forEach((l) => { l.classList.add('is-ready'); io.observe(l); });
+  }
+</script>

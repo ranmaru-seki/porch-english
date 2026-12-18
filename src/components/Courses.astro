@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 <section class="section courses" id="courses" aria-labelledby="courses-title">
   <div class="container">
     <p class="eyebrow">PORCHのコース</p>
-    <h2 id="courses-title" class="h2"><span class="pc-only">はじめての方から仕事で使いたい方まで、目的に合わせて選べます</span><span class="sp-only">目的に合わせて選べる、<br />3つのコース</span></h2>
+    <h2 id="courses-title" class="h2"><span class="pc-only">はじめての方から仕事で使いたい方まで、目的に合わせて選べます</span><span class="sp-only">目的に合わせて選べる、<br />{courses.length}つのコース</span></h2>
     <div class="courses__wrap" data-tabs>
       <div class="courses__nav" role="tablist" aria-label="コースを選ぶ">
         {courses.map((c, i) => (
@@ -25,7 +25,7 @@ import Icon from './Icon.astro';
               <p class="course__text">{c.text}</p>
               <p class="course__for">こんな方におすすめ</p>
               <ul class="checks">{c.for.map((f) => <li><span class="checks__box"><Icon name="check" size={12} stroke={3} /></span>{f}</li>)}</ul>
-              <Button href={`#course-${c.id}`}>{c.name}について詳しく知る</Button>
+              <Button href={`#course-${c.id}`}><span class="pc-only">{c.name}について</span><span class="sp-only">このコースを</span>詳しく知る</Button>
             </div>
           </article>
         ))}
@@ -40,12 +40,20 @@ import Icon from './Icon.astro';
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
     const sp = window.matchMedia('(max-width: 767px)');
-    const select = (i: number, focus = false) => {
+    const mark = (i: number) => {
       tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    };
+    const select = (i: number, focus = false) => {
+      mark(i);
       panels.forEach((p, n) => p.classList.toggle('is-active', n === i));
       if (focus) tabs[i].focus();
+      if (sp.matches) {
+        // タブの列だけを横に動かして、選んだタブを真ん中に寄せる（ページは動かさない）
+        const nav = tabs[i].parentElement!;
+        nav.scrollTo({ left: tabs[i].offsetLeft - (nav.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
+      }
       // PCでは全コースを縦に並べているので、該当コースへスクロールする
-      if (!sp.matches) panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     tabs.forEach((t, i) => {
       t.tabIndex = i === 0 ? 0 : -1;
@@ -55,5 +63,22 @@ import Icon from './Icon.astro';
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
       });
     });
+
+    // PC：画面の上から40%のラインを通過しているコースを目次で赤くする
+    const spy = () => {
+      if (sp.matches) return;
+      const line = window.innerHeight * 0.4;
+      let current = 0;
+      panels.forEach((p, n) => { if (p.getBoundingClientRect().top <= line) current = n; });
+      mark(current);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { spy(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
   }
 </script>

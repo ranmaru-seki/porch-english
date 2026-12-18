@@ -17,17 +17,60 @@ const { label, count, unit, class: cls } = Astro.props;
 </div>
 
 <script>
+  // ドットの数は「止まれる位置の数」にそろえる（PCで3枚見えているなら 枚数-2 個）
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('.slider__track')!;
     const items = Array.from(track.children) as HTMLElement[];
-    const dots = Array.from(root.querySelectorAll<HTMLElement>('.slider__dot'));
+    const dotsWrap = root.querySelector<HTMLElement>('.slider__dots')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    let dots: HTMLButtonElement[] = [];
+    let pages = 1;
+
     const step = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth);
-    root.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    root.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-    const update = () => {
-      const i = Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
-      dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+    const current = () => {
+      if (track.scrollLeft >= maxScroll() - 2) return pages - 1;
+      return Math.min(pages - 1, Math.round(track.scrollLeft / step()));
     };
+    const goTo = (i: number) => {
+      const target = Math.max(0, Math.min(pages - 1, i));
+      const left = target === pages - 1 ? maxScroll() : target * step();
+      track.scrollTo({ left, behavior: 'smooth' });
+    };
+
+    const update = () => {
+      const i = current();
+      dots.forEach((d, n) => {
+        d.classList.toggle('is-active', n === i);
+        d.setAttribute('aria-current', n === i ? 'true' : 'false');
+      });
+      prev.disabled = i <= 0;
+      next.disabled = i >= pages - 1;
+    };
+
+    const build = () => {
+      pages = Math.max(1, Math.round(maxScroll() / step()) + 1);
+      dotsWrap.removeAttribute('aria-hidden');
+      dotsWrap.innerHTML = '';
+      dots = Array.from({ length: pages }, (_, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slider__dot';
+        b.setAttribute('aria-label', `${n + 1}番目の位置へ`);
+        b.addEventListener('click', () => goTo(n));
+        dotsWrap.appendChild(b);
+        return b;
+      });
+      root.classList.toggle('is-static', pages <= 1);
+      update();
+    };
+
+    prev.addEventListener('click', () => goTo(current() - 1));
+    next.addEventListener('click', () => goTo(current() + 1));
     track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    let t: number | undefined;
+    window.addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(build, 150); });
+    build();
   });
 </script>
