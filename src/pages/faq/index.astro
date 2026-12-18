@@ -6,6 +6,7 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Button from '../../components/Button.astro';
 import { faqCategories, access } from '../../data/site';
+const [telNum, telHours = ''] = access.tel.replace('）', '').split('（');
 ---
 <Base title="よくある質問" description="無料体験、料金・お支払い、レッスン・振替、オンライン受講について、よくいただく質問にお答えします。">
   <Header />
@@ -35,7 +36,8 @@ import { faqCategories, access } from '../../data/site';
         <div class="ask">
           <p class="ask__title">ほかに気になることがあれば、<br class="sp-only" />お気軽にどうぞ</p>
           <p class="ask__text">無料体験のカウンセリングでも、なんでも質問できます。お電話でも受け付けています。</p>
-          <p class="ask__tel"><Icon name="phone" size={20} />{access.tel}</p>
+          <p class="ask__tel"><Icon name="phone" size={20} />{telNum}</p>
+          {telHours && <p class="ask__hours">{telHours}</p>}
           <Button href="/trial/">無料体験を予約する</Button>
         </div>
       </div>

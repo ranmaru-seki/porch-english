@@ -109,7 +109,9 @@
 .ask { margin-top: 72px; text-align: center; background: var(--pink); border-radius: 16px; padding: 40px 24px; }
 .ask__title { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 .ask__text { margin-top: 10px; font-size: 14px; }
-.ask__tel { margin: 16px 0 24px; display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: var(--red); }
+.ask__tel { margin: 16px 0 0; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: var(--red); }
+.ask__hours { margin: 2px 0 24px; font-size: 13px; color: var(--mute); }
+.ask__tel + .btn { margin-top: 24px; }
 
 /* 無料体験 */
 .trial-intro { padding-top: 64px; }
