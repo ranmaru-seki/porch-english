@@ -168,7 +168,8 @@ em { font-style: normal; }
 .reasons__scale { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--mute); padding-top: 16px; }
 .reasons__scale i { width: 120px; height: 2px; background: linear-gradient(90deg, var(--line), var(--red)); }
 .reasons__scale span:last-child { color: var(--red); }
-.stairs { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
+/* 左の短い段の上が空きすぎないよう、PCでは見出しの下に段を少し食い込ませる */
+.stairs { margin-top: -72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
 .stair { position: relative; background: var(--red); color: #fff; border-radius: 14px 14px 0 0; padding: 22px 20px 28px; min-height: calc(260px + var(--i) * 56px); display: flex; flex-direction: column; }
 .stair__top { display: flex; align-items: center; gap: 10px; }
 .stair__icon { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--red); display: grid; place-items: center; }
@@ -177,6 +178,7 @@ em { font-style: normal; }
 .stair__text { margin-top: 8px; font-size: 13px; line-height: 1.8; }
 .stair__goal { margin-top: auto; align-self: flex-start; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; padding: 3px 14px; border-radius: 2px; }
 .stair-list { display: none; }
+@media (max-width: 1023px) { .stairs { margin-top: 40px; } }
 
 /* ===== points ===== */
 .points { padding-top: 0; }
